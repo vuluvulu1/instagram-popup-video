@@ -1,14 +1,14 @@
-# Gizlilik
+# Privacy
 
-Bu eklenti hiçbir veri toplamaz, saklamaz ve göndermez.
+This add-on does not collect, store or send any data.
 
-Sadece `https://www.instagram.com/*` üzerinde çalışır. Bir gönderiyi göstermek için
-instagram.com'un kendisinin yaptığı isteği (`/api/v1/media/<id>/info/`) tarayıcıdaki Instagram
-oturumunla yapar. Gelen bilgi sadece pencerede göstermek için kullanılır, kaydedilmez.
-Instagram dışında hiçbir sunucuya bağlanmaz. Analitik, çerez veya yerel depolama kullanmaz.
+It runs only on `https://www.instagram.com/*`. To show a post it makes the same request
+instagram.com itself makes (`/api/v1/media/<id>/info/`), using your existing Instagram session
+in the browser. The response is only used to show the post in the popup and is not saved.
+No server other than Instagram's is contacted. No analytics, cookies or local storage.
 
-## Privacy (English)
+## Gizlilik (Türkçe)
 
-This add-on does not collect, store or send any data. It runs only on www.instagram.com and
-loads post data with the same request instagram.com makes, using your existing session. Nothing
-is saved and no other server is contacted.
+Bu eklenti hiçbir veri toplamaz, saklamaz ve göndermez. Sadece www.instagram.com'da çalışır,
+gönderiyi instagram.com'un kendi yaptığı istekle, tarayıcındaki oturumla alır. Hiçbir şey
+kaydedilmez, başka bir sunucuya bağlanılmaz.

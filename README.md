@@ -1,55 +1,56 @@
 # Popup Video for Instagram
 
-Firefox eklentisi. Instagram'da beğendiğin videolara bakarken bir videoya tıklayınca ayrı sayfa
-açılıyor, geri dönünce liste en başa atıyordu. Bu eklenti videoyu sayfanın üstünde bir pencerede
-açıyor, arkadaki liste olduğu yerde kalıyor.
+A Firefox add-on. When you browse your liked videos on instagram.com, clicking one opens a new
+page, and going back puts you at the top of the list again. This add-on opens the video in a
+popup on top of the page instead, so the list behind it stays where it was.
 
-![Beğenmeler listesinin üstünde açılan video](docs/screenshots/popup-tr.png)
+![A video playing in a popup over the Likes list](docs/screenshots/popup-en.png)
 
-## Özellikler
+## Features
 
-- Gönderi veya reel'e tıklayınca pencerede oynar, sayfa değişmez.
-- Sol/sağ ok ile önceki/sonraki gönderi, boşluk ile durdur/oynat, Esc ile kapat.
-- Son baktığın gönderi listede mavi çerçeveyle işaretlenir.
-- "Instagram'da aç" gönderiyi yeni sekmede normal açar (yorum yazmak, beğenmek için).
-- Beğenmeler (Hareketlerin > Etkileşimler), Kaydedilenler, profil ve Keşfet sayfalarında çalışır.
+- Click a post or reel and it plays in a popup. The page doesn't change.
+- Left/right arrow for previous/next post, Space to pause, Esc to close.
+- The last post you viewed is outlined in blue in the list.
+- "Open on Instagram" opens the post normally in a new tab (to comment or like).
+- Works on Likes (Your activity > Interactions), Saved, profiles and Explore.
 
-Sadece `www.instagram.com` üzerinde çalışır, başka izin istemez. Veri toplamaz, hiçbir sunucuya
-bir şey göndermez. Kodun tamamı [`content.js`](content.js) içinde.
+It runs only on `www.instagram.com` and asks for no other permissions. It collects no data and
+sends nothing to any server. All of the code is in [`content.js`](content.js).
 
-## Kurulum
+## Install
 
-Firefox Eklentileri sayfası: Mozilla incelemesi bitince buraya eklenecek.
+Firefox Add-ons page: will be added here after Mozilla's review.
 
-Elle denemek için:
+To try it manually:
 
-1. Repoyu indir.
-2. Firefox'ta `about:debugging#/runtime/this-firefox` adresini aç.
-3. "Geçici Eklenti Yükle..." ile `manifest.json` dosyasını seç.
-4. Instagram sekmesini yenile.
+1. Download the repo.
+2. Open `about:debugging#/runtime/this-firefox` in Firefox.
+3. Click "Load Temporary Add-on..." and select `manifest.json`.
+4. Reload your Instagram tab.
 
-## Nasıl çalışıyor
+## How it works
 
-Beğenmeler sayfasındaki kutular bağlantı değil. Instagram gönderiyi `history.pushState("/p/KOD")`
-ile açıyor. Eklenti bu çağrıyı yakalıyor, gönderi kodunu alıyor ve çağrıyı hata ile durduruyor,
-Instagram da sayfa değişimini iptal ediyor. Gönderinin videosu instagram.com'un kendi kullandığı
-`/api/v1/media/<id>/info/` isteğiyle alınıyor. Bu istek başarısız olursa Instagram'ın embed
-görünümü gösteriliyor.
+The tiles on the Likes page are not links. Instagram opens a post by calling
+`history.pushState("/p/CODE")`. The add-on hooks that call, takes the post code and makes the
+call throw, which makes Instagram cancel the page change. The video itself is loaded with
+`/api/v1/media/<id>/info/`, the same request instagram.com uses. If that request fails, the
+popup shows Instagram's embed view instead.
 
-Bağlantı olan sayfalarda (profil, kaydedilenler) tıklama doğrudan yakalanıyor.
+On pages with real links (profiles, Saved) the click is intercepted directly.
 
-Instagram sitesini değiştirirse bozulabilir, öyle olursa issue açın.
+If Instagram changes its site this may break. Please open an issue if it does.
 
-## Geliştirme
+## Development
 
-`build.ps1` Mozilla'ya yüklenecek zip'i `dist/` içine oluşturur.
-`test/test.html` bağlantı yakalama için yerel test sayfası, `docs/demo.html` ekran görüntüleri
-için kullanılan sahte sayfa.
+`build.ps1` creates the zip for addons.mozilla.org in `dist/`.
+`test/test.html` is a local test page for the link-click path, and `docs/demo.html` is the mock
+page used for the screenshots.
 
-## English
+## Türkçe
 
-Firefox add-on that opens Instagram posts and reels in a popup instead of a new page, so the
-list behind it (Likes, Saved, profiles) keeps its scroll position. Arrow keys for next/previous,
-Esc to close. Runs only on www.instagram.com, collects no data. Not affiliated with Instagram or Meta.
+Instagram'da beğendiğin videolara bakarken bir videoya tıklayınca ayrı sayfa açılıyor, geri
+dönünce liste en başa atıyor. Bu Firefox eklentisi videoyu sayfanın üstünde bir pencerede açar,
+liste yerinde kalır. Ok tuşlarıyla önceki/sonraki gönderiye geçilir, Esc ile kapanır. Sadece
+www.instagram.com'da çalışır, veri toplamaz.
 
-MIT lisansı.
+Not affiliated with Instagram or Meta. MIT License.
