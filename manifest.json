@@ -1,0 +1,26 @@
+{
+  "manifest_version": 2,
+  "name": "Popup Video for Instagram",
+  "version": "1.0.0",
+  "description": "Opens Instagram posts and reels in a popup on top of the page, so you never lose your scroll position in your Likes, Saved or profile grids.",
+  "homepage_url": "https://github.com/vuluvulu1/instagram-popup-video",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "instagram-popup@local",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

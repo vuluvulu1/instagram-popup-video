@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Popup Video for Instagram — demo</title>
+<!-- Mock page used only to make store screenshots. No real Instagram content. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #000; color: #f5f5f5; font: 14px system-ui, sans-serif; height: 100vh; overflow: hidden; }
+  .side { position: fixed; left: 0; top: 0; bottom: 0; width: 72px; border-right: 1px solid #262626; }
+  .side i { display: block; width: 24px; height: 24px; margin: 28px auto; border-radius: 6px; background: #3a3a3a; }
+  .main { margin-left: 72px; padding: 24px 40px; }
+  .tabs { display: flex; gap: 28px; border-bottom: 1px solid #262626; padding-bottom: 12px; color: #a8a8a8; font-weight: 600; font-size: 13px; letter-spacing: .02em; }
+  .tabs b { color: #fff; }
+  .bar { display: flex; gap: 16px; margin: 16px 0; color: #a8a8a8; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; max-width: 900px; }
+  .tile { aspect-ratio: 3 / 4; border-radius: 2px; position: relative; }
+  .tile::after { content: "▶"; position: absolute; top: 6px; right: 8px; font-size: 11px; color: #fff; opacity: .85; }
+  .tile.mark { outline: 3px solid #0095f6; outline-offset: -3px; }
+
+  /* same look as the extension's popup */
+  .igpm-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; padding: 64px 0 16px; }
+  .igpm-overlay[hidden] { display: none; }
+  .igpm-stage { width: 420px; height: 100%; display: flex; flex-direction: column; background: #000; border-radius: 8px; overflow: hidden; }
+  .igpm-media { flex: 1; position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #ff9a5a 0%, #ff5e7e 38%, #6a3fb5 70%, #1d1b4b 100%); }
+  .sun { position: absolute; left: 50%; top: 46%; width: 120px; height: 120px; margin-left: -60px; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 80px #ffc35a; }
+  .hill { position: absolute; left: -10%; right: -10%; bottom: -30px; height: 42%; border-radius: 50% 50% 0 0; background: #15132f; }
+  .controls { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: #fff; }
+  .controls .track { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.35); }
+  .controls .track span { display: block; width: 38%; height: 100%; border-radius: 2px; background: #fff; }
+  .igpm-info { background: #121212; padding: 10px 14px; line-height: 1.4; }
+  .igpm-info b { margin-right: 6px; }
+  .igpm-btn { position: absolute; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font: 600 22px/48px system-ui; text-align: center; }
+  .igpm-close { top: 16px; right: 16px; }
+  .igpm-prev { left: 16px; top: 50%; margin-top: -24px; }
+  .igpm-next { right: 16px; top: 50%; margin-top: -24px; }
+  .igpm-bar { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); display: flex; gap: 16px; }
+  .igpm-bar u { opacity: .85; }
+  .caption { display: none; position: fixed; left: 0; right: 0; bottom: 0; padding: 14px; text-align: center; font-size: 18px; font-weight: 600;
+    background: linear-gradient(90deg, #2b2f77, #5b3fd1); color: #fff; }
+</style>
+</head>
+<body>
+  <div class="side"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="main">
+    <div class="tabs"><b>LIKES</b><span>COMMENTS</span><span>REPOSTS</span><span>STORY REPLIES</span></div>
+    <div class="bar"><span>Newest to oldest</span><span>Sort &amp; filter</span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="igpm-overlay" id="ov" hidden>
+    <div class="igpm-stage">
+      <div class="igpm-media">
+        <div class="sun"></div><div class="hill"></div>
+        <div class="controls"><span>⏸</span><span>0:07</span><div class="track"><span></span></div><span>0:18</span><span>🔊</span></div>
+      </div>
+      <div class="igpm-info"><b>demo_user</b>sunset timelapse</div>
+    </div>
+    <div class="igpm-bar"><span>14 / 36</span><u>Open on Instagram ↗</u></div>
+    <div class="igpm-btn igpm-close">✕</div>
+    <div class="igpm-btn igpm-prev">‹</div>
+    <div class="igpm-btn igpm-next">›</div>
+  </div>
+
+  <div class="caption" id="cap"></div>
+
+<script>
+  const hues = [12, 200, 280, 140, 330, 40, 180, 260, 90, 0, 220, 300, 160, 20, 240];
+  const g = document.getElementById("grid");
+  for (let i = 0; i < 15; i++) {
+    const t = document.createElement("div");
+    const h = hues[i];
+    t.className = "tile" + (i === 7 ? " mark" : "");
+    t.style.background = `linear-gradient(160deg, hsl(${h} 70% 55%), hsl(${(h + 50) % 360} 60% 25%))`;
+    g.appendChild(t);
+  }
+  const q = new URLSearchParams(location.search);
+  const tr = q.get("lang") === "tr";
+  if (q.get("open")) {
+    document.getElementById("ov").hidden = false;
+    if (tr) {
+      document.querySelector(".igpm-bar u").textContent = "Instagram'da aç ↗";
+      document.querySelector(".igpm-info").lastChild.textContent = "gün batımı";
+    }
+  }
+  document.getElementById("cap").textContent = q.get("open")
+    ? (tr ? "Video sayfanın üstünde açılır, liste yerinde kalır" : "The video opens on top of the page, the list stays where it was")
+    : (tr ? "Kapatınca kaldığın yerdesin, son bakılan video işaretli" : "After closing, the last viewed video is outlined");
+</script>
+</body>
+</html>
